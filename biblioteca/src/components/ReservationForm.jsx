@@ -1,48 +1,59 @@
-import { useState } from 'react'
+import { useState } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Button } from "@/components/ui/button"
 
 export default function ReservationForm({ book, onSubmit, onCancel }) {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState("")
 
-  if (!book) return null
+  if (!book) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Reserva</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            Clique em "Reservar" em um livro emprestado.
+          </p>
+        </CardContent>
+      </Card>
+    )
+  }
 
   function handleSubmit(e) {
     e.preventDefault()
-    if (!email.trim()) return
     onSubmit({ book, email })
-    setEmail('')
+    setEmail("")
   }
 
   return (
-    <div className="rounded-lg border bg-card p-4 shadow-sm">
-      <h2 className="mb-2 text-lg font-semibold">Reservar Livro</h2>
-      <p className="mb-4 text-sm text-muted-foreground">
-        Reservando: <strong>{book.title}</strong>
-      </p>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <input
-          type="email"
-          required
-          placeholder="Seu e-mail para aviso"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-        />
-        <div className="flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="rounded-md border px-3 py-1.5 text-sm"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground"
-          >
-            Confirmar
-          </button>
-        </div>
-      </form>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Reservar "{book.title}"</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="space-y-1">
+            <Label htmlFor="email">Seu e-mail</Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="voce@email.com"
+            />
+          </div>
+          <div className="flex gap-2">
+            <Button type="submit">Confirmar</Button>
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Cancelar
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   )
 }

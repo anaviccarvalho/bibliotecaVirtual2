@@ -64,7 +64,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
       />
-      <main className="grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+      <main className="mx-auto grid max-w-6xl gap-6 p-4 xl:grid-cols-[1fr_320px]">
         <section className="space-y-4">
           <FilterBar
             genres={genres}
