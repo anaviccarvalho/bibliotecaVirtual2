@@ -4,6 +4,7 @@ export const genres = [
   "Fantasia",
   "Policial",
   "História",
+  "Infantil"
 ]
 
 export const books = [
@@ -14,6 +15,7 @@ export const books = [
     genre: "Romance",
     pages: 256,
     available: true,
+    cover: "covers/domCasmurro.jpg"
   },
   {
     id: 2,
@@ -21,7 +23,8 @@ export const books = [
     author: "Clarice Lispector",
     genre: "Romance",
     pages: 88,
-    available: false,
+    available: true,
+    cover: "covers/HoraDaEstrela.jpg"
   },
   {
     id: 3,
@@ -30,6 +33,7 @@ export const books = [
     genre: "Ficção Científica",
     pages: 255,
     available: true,
+    cover: "covers/Fundacao.jpg"
   },
   {
     id: 4,
@@ -38,6 +42,7 @@ export const books = [
     genre: "Ficção Científica",
     pages: 612,
     available: true,
+    cover: "covers/Duna.jpg"
   },
   {
     id: 5,
@@ -45,7 +50,8 @@ export const books = [
     author: "J. R. R. Tolkien",
     genre: "Fantasia",
     pages: 310,
-    available: false,
+    available: true,
+    cover: "covers/OHobbit.jpg"
   },
   {
     id: 6,
@@ -54,6 +60,7 @@ export const books = [
     genre: "Fantasia",
     pages: 656,
     available: true,
+    cover: "covers/NomeDoVento.jpg" 
   },
   {
     id: 7,
@@ -62,6 +69,7 @@ export const books = [
     genre: "Policial",
     pages: 256,
     available: true,
+    cover: "covers/AssassinatoNoExpressoD.jpg"   
   },
   {
     id: 8,
@@ -70,6 +78,7 @@ export const books = [
     genre: "Policial",
     pages: 224,
     available: true,
+    cover: "covers/OCaoDosB.jpg"
   },
   {
     id: 9,
@@ -77,5 +86,33 @@ export const books = [
     author: "Gilberto Freyre",
     genre: "História",
     pages: 727,
-    available: false,
-  } ]
+    available: true,
+    cover: "covers/CasaGrande.jpg"
+  },
+  {
+    id: 10,
+    title: "A Bela Adormecida",
+    author: "Charles Perrault",
+    genre: "Infantil",
+    pages: 24,
+    available: true,
+    cover: "covers/ABelaA.jpg"
+  },
+  {
+    id: 11,
+    title: "Cinderela",
+    author: "Charles Perrault",
+    genre: "Infantil",
+    pages: 36,
+    available: true,
+    cover: "covers/Cinderela.jpg"
+  },
+  {
+    id: 12,
+    title: "A Menina Bonita Do Laço De Fita",
+    author: "Ana Maria Machado ",
+    genre: "Infantil",
+    pages: 24,
+    available: true,
+    cover: "covers/MeninaBonita.jpg"
+  }  ]

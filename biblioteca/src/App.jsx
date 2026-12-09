@@ -62,7 +62,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header
-        libraryName="Biblioteca Virtual"
+        libraryName="Biblioteca Virtual Contemporânea"
         loanCount={loans.length}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
@@ -80,7 +80,7 @@ export default function App() {
             onReserve={setReserveBook}
           />
         </section>
-        <aside className="space-y-4">
+        <aside className="space-y-10 space-">
           <LoanPanel loans={loans} onReturn={handleReturn} />
           <ReservationForm
             book={reserveBook}

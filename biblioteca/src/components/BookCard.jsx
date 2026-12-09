@@ -30,9 +30,7 @@ export default function BookCard({ book, onLoan, onReserve }) {
   return (
     <Card className="group transition-shadow hover:shadow-lg">
       <div className="flex h-32 items-center justify-center overflow-hidden rounded-md bg-secondary">
-        <span className="text-5xl transition-transform duration-300 group-hover:scale-125">
-          📖
-        </span>
+        <img src={book.cover} alt="" />
       </div>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
