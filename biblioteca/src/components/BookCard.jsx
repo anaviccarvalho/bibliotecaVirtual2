@@ -23,10 +23,11 @@ export default function BookCard({ book, onLoan, onReserve }) {
           {available ? "Disponível" : "Emprestado"}
         </Badge>
       </CardContent>
-      <CardFooter>
-        {available ? (
-          <Button onClick={() => onLoan(book)}>Emprestar</Button>
-        ) : (
+      <CardFooter className="gap-2">
+        <Button disabled={!available} onClick={() => onLoan(book)}>
+          {available ? "Emprestar" : "Emprestado"}
+        </Button>
+        {!available && (
           <Button variant="outline" onClick={() => onReserve(book)}>
             Reservar
           </Button>

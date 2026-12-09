@@ -12,7 +12,7 @@ export default function Header({ libraryName, loanCount, theme, onToggleTheme })
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Badge variant="secondary">Empréstimos: {loanCount}</Badge>
+         <Badge variant="secondary">{`Empréstimos (${loanCount})`}</Badge>
           <Button variant="outline" size="sm" onClick={onToggleTheme}>
             {theme === "light" ? "Modo escuro" : "Modo claro"}
           </Button>

@@ -78,12 +78,4 @@ export const books = [
     genre: "História",
     pages: 727,
     available: false,
-  },
-  {
-    id: 10,
-    title: "Brasil: Uma Biografia",
-    author: "Lilia Schwarcz e Heloisa Starling",
-    genre: "História",
-    pages: 816,
-    available: true,
   } ]
