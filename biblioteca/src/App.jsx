@@ -17,6 +17,7 @@ export default function App() {
   const [selectedGenre, setSelectedGenre] = useState('Todos')
   const [reserveBook, setReserveBook] = useState(null)
   const [theme, setTheme] = useState('light')
+  const [confirmation, setConfirmation] = useState("")
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -47,14 +48,16 @@ export default function App() {
   }
 
   function handleReserve({ book, email }) {
-    const { id, title } = book
-    setReservations((prev) => [...prev, { bookId: id, email }])
-    setReserveBook(null)
-    emit('reservation', {
-      message: `Reserva de ${title} para ${email}`,
-      bookId: id,
-    })
-  }
+  const { id, title } = book
+
+  setReservations((prev) => [...prev, { bookId: id, email }])
+  setReserveBook(null)
+  setConfirmation(`Reserva de "${title}" confirmada para ${email}.`)
+  emit("reservation", {
+    message: `Reserva de "${title}" para ${email}`,
+    bookId: id,
+  })
+}
 
   return (
     <div className="min-h-screen bg-background text-foreground">
